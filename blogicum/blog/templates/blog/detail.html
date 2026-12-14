@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+  <article class="post-detail">
+    <header>
+      <h1>{{ post.title }}</h1>
+    </header>
+    <ul class="post-meta">
+      <li>
+        Место:
+        {% if post.location %}
+          {{ post.location.name }}
+        {% else %}
+          Планета Земля
+        {% endif %}
+      </li>
+      <li>Дата: {{ post.pub_date|date:"d E Y, H:i" }}</li>
+      <li>Категория:
+        <a href="{% url 'blog:category' post.category.slug %}">
+          {{ post.category.title }}
+        </a>
+      </li>
+    </ul>
+    <div class="post-content">
+      {{ post.text|linebreaks }}
+    </div>
+    <footer class="post-footer">
+      <a href="{% url 'blog:index' %}" class="btn btn-secondary">
+        ← Назад в ленту
+      </a>
+    </footer>
+  </article>
+{% endblock %}
