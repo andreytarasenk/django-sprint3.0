@@ -1,0 +1,1 @@
+POSTS_ON_HOME_PAGE = 5
