@@ -6,16 +6,12 @@ from blog.models import Category, Post
 
 
 def get_published_posts(queryset=Post.objects):
-    """Возвращает queryset опубликованных постов с датой в прошлом.
-
-    Начальный queryset можно передать аргументом,
-    по умолчанию — все посты.
-    """
     return queryset.select_related(
         'author', 'category', 'location'
     ).filter(
         is_published=True,
         pub_date__lte=timezone.now(),
+        category__is_published=True,
     )
 
 
@@ -23,7 +19,6 @@ def index(request):
     """Главная страница: последние опубликованные посты."""
     recent_posts = (
         get_published_posts()
-        .filter(category__is_published=True)
         .order_by('-pub_date')[:POSTS_ON_HOME_PAGE]
     )
     return render(request, 'blog/index.html', {
@@ -36,7 +31,6 @@ def post_detail(request, post_id):
     post = get_object_or_404(
         get_published_posts(),
         pk=post_id,
-        category__is_published=True,
     )
     return render(request, 'blog/detail.html', {'post': post})
 
